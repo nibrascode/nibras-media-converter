@@ -1,6 +1,9 @@
 package com.nibrascode.mediaconverter.video
 
 import android.content.Context
+import androidx.media3.transformer.EncoderSelector
+import android.os.Build
+import android.media.MediaCodecInfo
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -67,7 +70,12 @@ class VideoProcessor(private val context: Context) {
     suspend fun transcode(job: VideoJob, output: File, onProgress: (Float) -> Unit): VideoResult = withContext(Dispatchers.Main) {
         val videoMime = if (job.preferHevc && EncoderSupport.supportsHevc()) MimeTypes.VIDEO_H265 else MimeTypes.VIDEO_H264
         val encoderFactory = DefaultEncoderFactory.Builder(context)
-            .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(job.videoBitrate).build())
+            .setRequestedVideoEncoderSettings(
+                VideoEncoderSettings.Builder()
+                    .setBitrate(job.videoBitrate)
+                    .apply { bitrateModeFor(videoMime)?.let { setBitrateMode(it) } }
+                    .build(),
+            )
             .setEnableFallback(true)
             .build()
 
@@ -155,6 +163,25 @@ class VideoProcessor(private val context: Context) {
             in 4000..4999 -> ProcessingError.ENCODER
             in 7000..7999 -> ProcessingError.EXPORT_FAILED
             else -> ProcessingError.UNKNOWN
+        }
+    }
+
+    /**
+     * Picks the rate-control mode for the encoder Media3 will use first. Hardware encoders get VBR
+     * (better quality per bit); software encoders such as c2.android.avc.encoder do not honour the
+     * target bitrate in VBR mode, so they get CBR. Null keeps Media3's default.
+     */
+    private fun bitrateModeFor(mime: String): Int? {
+        val info = runCatching { EncoderSelector.DEFAULT.selectEncoderInfos(mime).firstOrNull() }.getOrNull() ?: return null
+        val caps = runCatching { info.getCapabilitiesForType(mime).encoderCapabilities }.getOrNull() ?: return null
+        val vbr = MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR
+        val cbr = MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR
+        val software = Build.VERSION.SDK_INT >= 29 && info.isSoftwareOnly
+        return when {
+            !software && caps.isBitrateModeSupported(vbr) -> vbr
+            caps.isBitrateModeSupported(cbr) -> cbr
+            caps.isBitrateModeSupported(vbr) -> vbr
+            else -> null
         }
     }
 }
