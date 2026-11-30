@@ -5,6 +5,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.nibrascode.mediaconverter.core.IncomingShare
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -30,6 +34,10 @@ fun AppNavHost() {
     val nav = rememberNavController()
     val open: (Tool) -> Unit = { nav.navigate(Routes.of(it)) { launchSingleTop = true } }
     val back: () -> Unit = { nav.popBackStack() }
+    val shared by IncomingShare.pending.collectAsState()
+    LaunchedEffect(shared) {
+        shared?.let { s -> nav.navigate(Routes.of(s.tool)) { popUpTo(Routes.HOME); launchSingleTop = true } }
+    }
     NavHost(
         navController = nav,
         startDestination = Routes.HOME,

@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nibrascode.mediaconverter.core.IncomingShare
 import com.nibrascode.mediaconverter.R
 import com.nibrascode.mediaconverter.core.Formatters
 import com.nibrascode.mediaconverter.domain.ImageFormat
@@ -75,6 +76,8 @@ import com.nibrascode.mediaconverter.ui.theme.LocalToolAccents
 fun ImageCompressorScreen(onBack: () -> Unit) {
     val vm: ImageToolViewModel = viewModel(key = "image_compressor")
     LaunchedEffect(Unit) { vm.init(Tool.IMAGE_COMPRESSOR) }
+    val incoming by IncomingShare.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(incoming) { IncomingShare.take(Tool.IMAGE_COMPRESSOR)?.let { vm.onPicked(it) } }
     val state by vm.state.collectAsStateWithLifecycle()
     var confirmExit by rememberSaveable { mutableStateOf(false) }
     val back = { if (state.isProcessing) confirmExit = true else onBack() }

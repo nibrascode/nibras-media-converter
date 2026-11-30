@@ -44,7 +44,15 @@ data class VideoJob(
     val preferHevc: Boolean = false,
 )
 
-data class VideoResult(val outputBytes: Long, val width: Int, val height: Int, val hasAudio: Boolean, val videoMime: String?)
+data class VideoResult(
+    val outputBytes: Long,
+    val width: Int,
+    val height: Int,
+    val hasAudio: Boolean,
+    val videoMime: String?,
+    val videoEncoder: String? = null,
+    val averageVideoBitrate: Int = 0,
+)
 
 /**
  * Hardware-accelerated transcoding built on AndroidX Media3 Transformer, which drives the platform
@@ -99,6 +107,8 @@ class VideoProcessor(private val context: Context) {
                                         height = exportResult.height,
                                         hasAudio = exportResult.audioMimeType != null,
                                         videoMime = exportResult.videoMimeType,
+                                        videoEncoder = exportResult.videoEncoderName,
+                                        averageVideoBitrate = exportResult.averageVideoBitrate,
                                     ),
                                 )
                             }

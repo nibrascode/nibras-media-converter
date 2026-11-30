@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nibrascode.mediaconverter.core.IncomingShare
 import com.nibrascode.mediaconverter.R
 import com.nibrascode.mediaconverter.core.Formatters
 import com.nibrascode.mediaconverter.domain.AspectPreset
@@ -74,6 +75,8 @@ import com.nibrascode.mediaconverter.ui.theme.LocalToolAccents
 fun VideoToolScreen(tool: Tool, onBack: () -> Unit) {
     val vm: VideoToolViewModel = viewModel(key = "video_${tool.name}")
     LaunchedEffect(tool) { vm.init(tool) }
+    val incoming by IncomingShare.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(incoming) { IncomingShare.take(tool)?.firstOrNull()?.let { vm.onPicked(it) } }
     val state by vm.state.collectAsStateWithLifecycle()
     var confirmExit by rememberSaveable { mutableStateOf(false) }
     val back = { if (state.isProcessing) confirmExit = true else onBack() }

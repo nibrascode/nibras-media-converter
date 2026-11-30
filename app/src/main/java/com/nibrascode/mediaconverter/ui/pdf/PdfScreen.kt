@@ -34,6 +34,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nibrascode.mediaconverter.core.IncomingShare
 import com.nibrascode.mediaconverter.R
 import com.nibrascode.mediaconverter.core.Formatters
 import com.nibrascode.mediaconverter.domain.PdfFitMode
@@ -81,6 +83,8 @@ import com.nibrascode.mediaconverter.ui.theme.LocalToolAccents
 @Composable
 fun PdfScreen(onBack: () -> Unit) {
     val vm: PdfViewModel = viewModel()
+    val incoming by IncomingShare.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(incoming) { IncomingShare.take(Tool.IMAGE_TO_PDF)?.let { vm.add(it) } }
     val state by vm.state.collectAsStateWithLifecycle()
     val keepOn by vm.keepScreenOn.collectAsStateWithLifecycle()
     val shared by vm.usesSharedFolders.collectAsStateWithLifecycle()

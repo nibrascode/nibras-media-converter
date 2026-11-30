@@ -10,6 +10,7 @@ import com.nibrascode.mediaconverter.localization.LanguageManager
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Locale
@@ -28,14 +29,29 @@ class AppLaunchTest {
     }
 
     @Test fun launchesInArabicWithRtlLayout() {
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { LanguageManager.apply("ar") }
         ActivityScenario.launch(MainActivity::class.java).use { s ->
-            Thread.sleep(1500)
+            // Switching the per-app language recreates the activity asynchronously; wait for it.
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { LanguageManager.apply("ar") }
+            assertTrue("activity did not switch to Arabic", waitFor(s) { it.resources.configuration.locales[0].language == "ar" })
             s.onActivity { a ->
                 assertEquals(View.LAYOUT_DIRECTION_RTL, a.resources.configuration.layoutDirection)
-                assertEquals("ar", a.resources.configuration.locales[0].language)
+                assertEquals(View.LAYOUT_DIRECTION_RTL, a.window.decorView.layoutDirection)
+                assertEquals("ar", LanguageManager.currentTag())
             }
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { LanguageManager.apply(null) }
+            waitFor(s) { it.resources.configuration.locales[0].language != "ar" }
         }
+    }
+
+    private fun waitFor(s: ActivityScenario<MainActivity>, timeoutMs: Long = 15_000, check: (MainActivity) -> Boolean): Boolean {
+        val end = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < end) {
+            var ok = false
+            runCatching { s.onActivity { ok = check(it) } }
+            if (ok) return true
+            Thread.sleep(250)
+        }
+        return false
     }
 
     @Test fun everyLanguageHasTranslatedStrings() {

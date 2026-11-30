@@ -16,6 +16,9 @@ import com.nibrascode.mediaconverter.ui.theme.NibrasTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
+import android.content.Intent
+import com.nibrascode.mediaconverter.core.IncomingShare
+
 class MainActivity : AppCompatActivity() {
     private val loaded = MutableStateFlow<AppSettings?>(null)
 
@@ -25,6 +28,7 @@ class MainActivity : AppCompatActivity() {
         // Keep the splash screen until settings (theme) are read, so the UI never flashes the wrong theme.
         splash.setKeepOnScreenCondition { loaded.value == null }
         enableEdgeToEdge()
+        if (savedInstanceState == null) IncomingShare.handle(intent)
         val container = NibrasApp.container(this)
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
@@ -35,6 +39,11 @@ class MainActivity : AppCompatActivity() {
                 NibrasTheme(current.themeMode) { AppNavHost() }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (IncomingShare.handle(intent)) setIntent(intent)
     }
 
     val settingsState: StateFlow<AppSettings?> get() = loaded
