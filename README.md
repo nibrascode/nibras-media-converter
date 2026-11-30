@@ -18,6 +18,8 @@ An offline Android app for compressing, converting and resizing photos and video
 | Image to PDF | Up to 100 images. Reorder, rotate or remove pages. Page size A4 / Letter / image size, portrait or landscape, fit or fill, margins 0–72 pt. Shows a preview of the first page (PdfRenderer). |
 | Recent Files | Lists results this app created. Open, share, view details, delete the output file (originals are never touched), and handles files removed outside the app. |
 
+You can also share photos or a video to the app from the gallery or any other app. Videos open in the Video Compressor and images in the Image Compressor.
+
 The home screen shows the tool grid, frequently used tools, free storage and recent results. Settings covers language, theme (system/light/dark), default image and video quality, output folder (the default MediaStore folders or any folder picked through SAF), prefer HEVC, keep screen on, clear temporary files, about and privacy.
 
 ## Where files are saved
@@ -52,6 +54,9 @@ Builds are meant to run on **GitHub Actions** (`.github/workflows/android.yml`):
 
 1. **`build` job:** checks translations, runs unit tests and lint, builds the debug APK, then builds and verifies a signed release AAB. Artifacts: `nibras-media-converter-debug-apk` and `nibras-media-converter-release-aab`.
 2. **`emulator` job:** runs the instrumented smoke tests (image, PDF, video, launch/RTL/translations) on an API 34 x86_64 emulator via `reactivecircus/android-emulator-runner`.
+3. **`screenshots` job** (push and manual runs only): on a Pixel 7 emulator (1080×2400), it captures the real UI in all 16 languages. Sample media is opened through the share target, and the results screen comes from a real compression. The output is the `store-screenshots` artifact. See `ScreenshotTest` and `tools/ci/screenshots.sh`.
+
+Release signing runs only for `push` and `workflow_dispatch` events on this repository and never for pull requests, so forks never get the secrets. The workflow token is read-only.
 
 Release signing uses four repository secrets:
 

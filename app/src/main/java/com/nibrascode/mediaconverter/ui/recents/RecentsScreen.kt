@@ -189,7 +189,7 @@ private fun DetailsDialog(item: RecentItem, onDismiss: () -> Unit) {
                 StatRow(stringResource(R.string.label_output_size), Formatters.size(context, item.size))
                 if (item.sourceSize > 0) StatRow(stringResource(R.string.label_original_size), Formatters.size(context, item.sourceSize))
                 StatRow(stringResource(R.string.label_date), Formatters.dateTime(locale, item.createdAt))
-                StatRow(stringResource(R.string.label_location), item.location)
+                StatRow(stringResource(R.string.label_location), Formatters.ltr(item.location))
                 StatRow(stringResource(R.string.home_tools), item.tool.title())
             }
         },

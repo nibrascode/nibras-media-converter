@@ -151,7 +151,7 @@
     <string name="settings_default_image_quality">کیفیت پیش‌فرض تصویر</string>
     <string name="settings_default_video_quality">کیفیت پیش‌فرض ویدیو</string>
     <string name="settings_output">پوشهٔ ذخیره</string>
-    <string name="settings_output_default">Pictures، Movies و Documents › Nibras Media Converter</string>
+    <string name="settings_output_default">Pictures، Movies و ⁦Documents › Nibras Media Converter⁩</string>
     <string name="settings_output_choose">انتخاب پوشه</string>
     <string name="settings_output_reset">استفاده از پوشه‌های پیش‌فرض</string>
     <string name="settings_processing">پردازش</string>
@@ -169,7 +169,7 @@
     <string name="about_text">Nibras Media Converter رایگان و بدون تبلیغ است و به حساب کاربری نیاز ندارد. همهٔ پردازش‌ها روی گوشی شما انجام می‌شود.</string>
     <string name="privacy_p1">فایل‌های شما هرگز از گوشی خارج نمی‌شوند. Nibras Media Converter کاملاً آفلاین کار می‌کند و سرور، تحلیل‌گر، تبلیغ یا حساب کاربری ندارد.</string>
     <string name="privacy_p2">شما فایل‌ها را با انتخابگر عکس یا انتخابگر فایل اندروید انتخاب می‌کنید. برنامه فقط فایل‌های انتخاب‌شده را می‌تواند بخواند.</string>
-    <string name="privacy_p3">فایل‌های کاری در حافظهٔ موقت خصوصی برنامه نگه داشته و پس از هر کار حذف می‌شوند. نتایج در Pictures، Movies یا Documents › Nibras Media Converter یا پوشه‌ای که انتخاب کنید ذخیره می‌شوند.</string>
+    <string name="privacy_p3">فایل‌های کاری در حافظهٔ موقت خصوصی برنامه نگه داشته و پس از هر کار حذف می‌شوند. نتایج در Pictures، Movies یا ⁦Documents › Nibras Media Converter⁩ یا پوشه‌ای که انتخاب کنید ذخیره می‌شوند.</string>
     <string name="privacy_p4">فایل‌های اصلی هرگز تغییر نمی‌کنند یا حذف نمی‌شوند. حذف از فایل‌های اخیر فقط نتایج ساخته‌شده توسط این برنامه را پاک می‌کند.</string>
     <string name="error_unsupported_video">این فرمت یا کدک ویدیو در گوشی شما پشتیبانی نمی‌شود.</string>
     <string name="error_unsupported_image">این فرمت تصویر پشتیبانی نمی‌شود.</string>

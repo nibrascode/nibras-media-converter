@@ -151,7 +151,7 @@
     <string name="settings_default_image_quality">تصاویر کی طے شدہ کوالٹی</string>
     <string name="settings_default_video_quality">ویڈیو کی طے شدہ کوالٹی</string>
     <string name="settings_output">محفوظ کرنے کا فولڈر</string>
-    <string name="settings_output_default">Pictures، Movies اور Documents › Nibras Media Converter</string>
+    <string name="settings_output_default">Pictures، Movies اور ⁦Documents › Nibras Media Converter⁩</string>
     <string name="settings_output_choose">فولڈر منتخب کریں</string>
     <string name="settings_output_reset">طے شدہ فولڈر استعمال کریں</string>
     <string name="settings_processing">پروسیسنگ</string>
@@ -169,7 +169,7 @@
     <string name="about_text">Nibras Media Converter مفت ہے، اس میں اشتہارات نہیں اور اکاؤنٹ کی ضرورت نہیں۔ ساری پروسیسنگ آپ کے فون پر ہوتی ہے۔</string>
     <string name="privacy_p1">آپ کی فائلیں کبھی آپ کے فون سے باہر نہیں جاتیں۔ Nibras Media Converter مکمل طور پر آف لائن کام کرتا ہے؛ کوئی سرور، تجزیات، اشتہارات یا اکاؤنٹ نہیں۔</string>
     <string name="privacy_p2">آپ اینڈرائیڈ کے فوٹو پکر یا فائل پکر سے خود فائلیں منتخب کرتے ہیں۔ ایپ صرف آپ کی منتخب کردہ فائلیں پڑھ سکتی ہے۔</string>
-    <string name="privacy_p3">کام کی فائلیں ایپ کے نجی کیش میں رکھی جاتی ہیں اور ہر کام کے بعد حذف ہو جاتی ہیں۔ نتائج Pictures، Movies یا Documents › Nibras Media Converter میں، یا آپ کے منتخب فولڈر میں محفوظ ہوتے ہیں۔</string>
+    <string name="privacy_p3">کام کی فائلیں ایپ کے نجی کیش میں رکھی جاتی ہیں اور ہر کام کے بعد حذف ہو جاتی ہیں۔ نتائج Pictures، Movies یا ⁦Documents › Nibras Media Converter⁩ میں، یا آپ کے منتخب فولڈر میں محفوظ ہوتے ہیں۔</string>
     <string name="privacy_p4">اصل فائلیں کبھی تبدیل یا حذف نہیں ہوتیں۔ حالیہ فائلوں سے حذف کرنا صرف اس ایپ کے بنائے ہوئے نتائج کو ہٹاتا ہے۔</string>
     <string name="error_unsupported_video">یہ ویڈیو فارمیٹ یا کوڈیک آپ کے فون پر معاون نہیں۔</string>
     <string name="error_unsupported_image">یہ تصویری فارمیٹ معاون نہیں۔</string>

@@ -10,6 +10,9 @@ import kotlin.math.abs
 
 /** Locale-aware formatting helpers. Always pass a context/locale that reflects the in-app language. */
 object Formatters {
+    /** Keeps file paths left-to-right inside right-to-left text (Arabic, Persian, Urdu). */
+    fun ltr(text: String): String = "\u2066$text\u2069"
+
     fun size(context: Context, bytes: Long): String = Formatter.formatShortFileSize(context, bytes.coerceAtLeast(0))
 
     fun percent(locale: Locale, fraction: Double): String {

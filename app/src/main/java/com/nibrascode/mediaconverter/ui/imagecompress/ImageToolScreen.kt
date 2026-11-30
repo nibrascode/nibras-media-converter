@@ -256,7 +256,7 @@ private fun ImageResults(phase: ImagePhase.Done, onStartOver: () -> Unit) {
         Text(stringResource(R.string.result_batch_summary, ok.size, failed.size), style = MaterialTheme.typography.bodyMedium)
         SizeComparison(ok.sumOf { it.source.size }, ok.sumOf { it.item!!.size })
         StatRow(stringResource(R.string.label_processing_time), Formatters.elapsed(locale, phase.elapsedMs))
-        ok.firstOrNull()?.item?.let { StatRow(stringResource(R.string.label_location), it.location) }
+        ok.firstOrNull()?.item?.let { StatRow(stringResource(R.string.label_location), Formatters.ltr(it.location)) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             FilledTonalButton(
                 onClick = { FileActions.share(context, ok.map { it.item!!.uri to it.item.mimeType }) },

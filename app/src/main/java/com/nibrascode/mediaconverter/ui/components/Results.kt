@@ -126,7 +126,7 @@ fun ResultCard(
         SizeComparison(originalBytes, item.size)
         StatRow(stringResource(R.string.label_processing_time), Formatters.elapsed(locale, elapsedMs))
         extraRows.forEach { (k, v) -> StatRow(k, v) }
-        StatRow(stringResource(R.string.label_location), item.location)
+        StatRow(stringResource(R.string.label_location), Formatters.ltr(item.location))
         notes.forEach { NoteText(it.resolve()) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             Button(onClick = { FileActions.open(context, item.uri, item.mimeType) }, modifier = Modifier.weight(1f)) {
