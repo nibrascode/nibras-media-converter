@@ -20,6 +20,6 @@ adb shell am instrument -w -r -e screenshots true -e class com.nibrascode.mediac
 adb logcat -d -s NibrasScreens:* > screenshots-logcat.txt || true
 
 mkdir -p "$OUT"
-adb pull "/sdcard/Android/data/$APP/files/screenshots/." "$OUT/"
+adb pull "/sdcard/Android/data/$APP/files/screenshots/." "$OUT/" || true
 find "$OUT" -name '*.png' | wc -l
 grep -q "^OK (" instrument.log

@@ -56,7 +56,7 @@ class ScreenshotTest {
 
                 ActivityScenario.launch(MainActivity::class.java).use {
                     settle(); shot(folder, "01_home")
-                    val settings = device.wait(Until.findObject(By.desc(res.getString(R.string.settings_title))), 5_000)
+                    val settings = find(By.desc(res.getString(R.string.settings_title)), "$folder-home")
                     if (settings != null) { settings.click(); settle(); shot(folder, "06_settings") } else failures += "$folder settings"
                 }
 
@@ -67,7 +67,7 @@ class ScreenshotTest {
                 ActivityScenario.launch<MainActivity>(share(Intent.ACTION_SEND_MULTIPLE, "image/*", photos, null)).use {
                     settle(3_000); shot(folder, "03_image_compressor")
                     val compress = res.getString(R.string.action_compress)
-                    val button = findScrolling(compress)
+                    val button = findScrolling(compress, "$folder-images")
                     if (button != null) {
                         button.click()
                         val done = device.wait(Until.hasObject(By.text(res.getString(R.string.result_title))), 60_000)
@@ -86,8 +86,8 @@ class ScreenshotTest {
         setLanguage(null)
         Log.i(TAG, "failures: $failures")
         val count = outRoot.walk().count { it.extension == "png" }
-        // Every language must at least have home, video, image and PDF screens.
-        assertTrue("only $count screenshots; failures=$failures", count >= LanguageManager.languages.size * 4)
+        // Six screens per language: home, video, images, image result, PDF, settings.
+        assertTrue("only $count screenshots; failures=$failures", count == LanguageManager.languages.size * 6 && failures.isEmpty())
     }
 
     private fun setLanguage(tag: String?) {
@@ -115,14 +115,25 @@ class ScreenshotTest {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
 
-    private fun findScrolling(text: String): androidx.test.uiautomator.UiObject2? {
-        repeat(4) {
-            device.findObject(By.text(text))?.let { return it }
-            device.swipe(device.displayWidth / 2, device.displayHeight * 3 / 4, device.displayWidth / 2, device.displayHeight / 4, 20)
-            Thread.sleep(600)
+    /** Waits (with retries) for a UI element; dumps the window hierarchy if it never shows up. */
+    private fun find(selector: androidx.test.uiautomator.BySelector, tag: String, scroll: Boolean = false): androidx.test.uiautomator.UiObject2? {
+        repeat(5) { attempt ->
+            device.waitForIdle(3_000)
+            device.wait(Until.findObject(selector), 6_000)?.let { return it }
+            Log.w(TAG, "$tag: element not found (attempt ${attempt + 1})")
+            if (scroll) {
+                device.swipe(device.displayWidth / 2, device.displayHeight * 3 / 4, device.displayWidth / 2, device.displayHeight / 4, 20)
+                Thread.sleep(600)
+            }
         }
-        return device.findObject(By.text(text))
+        runCatching {
+            val dir = File(outRoot, "_debug").apply { mkdirs() }
+            File(dir, "$tag.xml").outputStream().use { device.dumpWindowHierarchy(it) }
+        }
+        return null
     }
+
+    private fun findScrolling(text: String, tag: String) = find(By.text(text), tag, scroll = true)
 
     private fun settle(ms: Long = 1_800) {
         device.waitForIdle(3_000)
