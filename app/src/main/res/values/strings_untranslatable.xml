@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Technical names that are the same in every language. -->
+<resources>
+    <string name="format_jpg" translatable="false">JPG</string>
+    <string name="format_png" translatable="false">PNG</string>
+    <string name="format_webp" translatable="false">WebP</string>
+    <string name="format_pdf" translatable="false">PDF</string>
+    <string name="format_mp4" translatable="false">MP4 · H.264 + AAC</string>
+    <string name="aspect_16_9" translatable="false">16:9</string>
+    <string name="aspect_9_16" translatable="false">9:16</string>
+    <string name="aspect_1_1" translatable="false">1:1</string>
+    <string name="aspect_4_5" translatable="false">4:5</string>
+    <string name="aspect_4_3" translatable="false">4:3</string>
+    <string name="unit_mbps" translatable="false">%1$s Mbps</string>
+    <string name="unit_progressive" translatable="false">%1$sp</string>
+    <string name="unit_px" translatable="false">%1$s px</string>
+    <string name="unit_pt" translatable="false">%1$s pt</string>
+</resources>
