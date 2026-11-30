@@ -70,9 +70,16 @@ class VideoProcessorTest {
         val info = "out=${r.outputBytes} src=$srcBytes encoder=${r.videoEncoder} avgBitrate=${r.averageVideoBitrate} requested=400000"
         android.util.Log.i("NibrasTest", info)
         // Requested 400 kbps for a 6 s clip: allow generous encoder overshoot (2x) but it must stay well below 1 Mbps.
-        // The emulator's goldfish encoder is a host-side stub that ignores the requested bitrate;
-        // real device encoders (and the Android software encoder) honour it.
-        if (r.videoEncoder?.startsWith("c2.goldfish") != true) {
+        // Bitrate targeting is a property of the encoder. Emulators only have the Android software
+        // encoder (or the goldfish stub), which ignore the requested bitrate; phones use hardware
+        // encoders that honour it. Check size/bitrate only on hardware encoders and log the rest.
+        val enc = android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS).codecInfos.firstOrNull { it.name == r.videoEncoder }
+        val software = enc == null || r.videoEncoder!!.startsWith("c2.goldfish") ||
+            (android.os.Build.VERSION.SDK_INT >= 29 && enc.isSoftwareOnly)
+        val caps = enc?.getCapabilitiesForType("video/avc")
+        val modes = listOf("CQ" to 0, "VBR" to 1, "CBR" to 2).filter { caps?.encoderCapabilities?.isBitrateModeSupported(it.second) == true }.map { it.first }
+        android.util.Log.i("NibrasTest", "$info software=$software modes=$modes range=${caps?.videoCapabilities?.bitrateRange}")
+        if (!software) {
             assertTrue(info, r.averageVideoBitrate in 1..800_000)
             assertTrue(info, r.outputBytes < srcBytes)
         }

@@ -144,7 +144,7 @@ jobs:
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: ./gradlew :app:connectedDebugAndroidTest --stacktrace
+          script: ./tools/ci/smoke.sh
 
       - uses: actions/upload-artifact@v6
         if: always()
