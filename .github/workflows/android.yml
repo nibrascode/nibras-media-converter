@@ -33,6 +33,8 @@ jobs:
           java-version: "21"
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: Install SDK packages
         run: yes | sdkmanager --install "$ANDROID_PLATFORM" "$ANDROID_BUILD_TOOLS" > /dev/null
@@ -76,20 +78,20 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/upload.jks"
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: nibras-media-converter-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: env.TRUSTED == 'true'
         with:
           name: nibras-media-converter-release-aab
           path: app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: reports
@@ -115,6 +117,8 @@ jobs:
           java-version: "21"
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: Install SDK packages
         run: yes | sdkmanager --install "$ANDROID_PLATFORM" "$ANDROID_BUILD_TOOLS" > /dev/null
@@ -142,7 +146,7 @@ jobs:
           disable-animations: true
           script: ./gradlew :app:connectedDebugAndroidTest --stacktrace
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: emulator-test-reports-api${{ matrix.api-level }}
